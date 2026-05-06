@@ -18,11 +18,7 @@ function leiaDadosTarefa() {
 }
 //--------------------------------------------------------------------------------------------
  function adicionarElementoInicio() {
-    const novaTarefa = leiaDadosTarefa();
-    minhaLista.addFirst(novaTarefa);
-    console.log(minhaLista.toString());
-    limpaInputs();
-    atualizarLista();
+    //TODO
  }
  //------------------------------------------------------------------------------------------------------
   function adicionarElementoFinal() {
