@@ -1,4 +1,4 @@
-const minhaLista = //TODO
+const minhaLista = new LinkedList();
 //---------------------------------------------------------------------------------------------
 function limpaInputs() {
     document.getElementById("txtnovaTarefa").value = "";
@@ -18,16 +18,33 @@ function leiaDadosTarefa() {
 }
 //--------------------------------------------------------------------------------------------
  function adicionarElementoInicio() {
-    //TODO
- }
+    const novaTarefa = leiaDadosTarefa();
+    if (novaTarefa) {
+        minhaLista.addFirst(novaTarefa);
+        alert("Inserido!");
+        atualizarLista();
+        limpaInputs();
+    }
+  }
  //------------------------------------------------------------------------------------------------------
   function adicionarElementoFinal() {
     const novaTarefa = leiaDadosTarefa();  
-    // implemente
+    if (novaTarefa) {
+        minhaLista.addLast(novaTarefa);
+        alert("Inserido!");
+        atualizarLista();
+        limpaInputs();
+    }
   }
   //--------------------------------------------------------------------------------------------
   function adicionarIndice() {
-    //implemente
+    const novaTarefa = leiaDadosTarefa();
+    const indice = parseInt(document.getElementById("txtIndice").value.trim());
+    if (novaTarefa && !isNaN(indice)) {
+        minhaLista.addAt(novaTarefa, indice);
+        atualizarLista();
+        limpaInputs();
+    }
   }
 //--------------------------------------------------------------------------------------------
  // Função para remover o primeiro elemento da lista
@@ -44,9 +61,16 @@ function leiaDadosTarefa() {
  }
  //--------------------------------------------------------------------------------------------
  // Função para remover o ultimo elemento da lista
- function removerElementoFinal() {
-   // implemente
-}
+  function removerElementoFinal() {
+    if(!minhaLista.isEmpty()){
+      const tarefaRealizada = minhaLista.removeLast();
+      mostrarMensagemRemocao(tarefaRealizada);
+      atualizarLista();
+    }
+    else{
+      alert("Lista de Tarefas Vazia");
+    }
+  }
 
 //--------------------------------------------------------------------------------------------
 function mostrarMensagemRemocao(tarefaRealizada) {
